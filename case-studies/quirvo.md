@@ -1,127 +1,52 @@
-# Quirvo (WIP / MVP en producción)
+# Quirvo · timbre digital QR
 
-Sistema de acceso para edificios y casas basado en **QR + eventos + notificaciones desacopladas**.
+**Estado:** MVP implementado en varios edificios reales  
+**Mi participación:** Cofundador y responsable del desarrollo tecnológico.
 
-No es un “QR con bot”.  
-Es un sistema orientado a eventos con control de estado, trazabilidad y reducción de ruido operativo.
-
----
-
-## Problema que resuelve
-
-Digitaliza el acceso físico evitando:
-
-- Dependencia de portero o intermediarios  
-- Falta de trazabilidad en visitas  
-- Fricción en comunicación visitante–residente  
-- Ruido por timbres reiterados  
-
-Convierte el timbre en un **evento persistido y gestionable**.
+[Sitio o presentación pública](https://quirvo.com.ar/) · [Volver al portfolio](../README.md)
 
 ---
 
-## Flujo principal
+## El problema
 
-visitante → `/timbre` → comparte ubicación → resolución por geofence → selección de unidad → creación de evento → notificación (Telegram/PWA) → chat por evento → cierre automático
+La comunicación entre visitantes y residentes suele depender de instalaciones físicas, cables o intermediarios. Digitalizar el timbre permite reducir esa dependencia y organizar las interacciones.
 
-Cada interacción genera estado controlado en base de datos.
+## Mi aporte y solución
 
----
+- Timbre mediante QR sin necesidad de instalación por parte del visitante.
+- Notificaciones y chat asociados a cada visita.
+- Gestión de unidades, residentes, roles y permisos.
+- Validación contextual de ubicación y ciclo de vida de eventos.
 
-## Decisiones de arquitectura
+## Decisiones técnicas
 
-### Modelo orientado a eventos
+- Evento persistente con estado explícito y mensajes asociados.
+- Separación entre comunicación, permisos y notificaciones.
+- Validaciones de ubicación y reducción de llamadas repetidas.
+- Diseño adaptado a unidades individuales y entradas compartidas.
 
-- Cada timbre crea una entidad persistida (`eventos_timbre`).
-- Los mensajes se asocian a ese evento (`mensajes_timbre`).
-- El estado del evento (OPEN / CLOSED) es explícito.
-- Permite trazabilidad completa.
+## Arquitectura de alto nivel
 
-### Separación de canales de notificación
+```mermaid
+flowchart LR
+    V["Visitante"] --> QR["QR de entrada"]
+    QR --> E["Evento de visita"]
+    E --> N["Notificación"]
+    N --> R["Residente"]
+    V <--> C["Chat asociado"]
+    R <--> C
+    C --> E
+    E --> F["Cierre de evento"]
+```
 
-- Telegram y Web Push funcionan como canales independientes.
-- El sistema no depende de un único proveedor.
-- Deep links conectan notificación → frontend → evento específico.
+## Tecnologías
 
-Reduce single point of failure en comunicación.
+Next.js, TypeScript, Supabase Auth, PostgreSQL, RLS, PWA, Web Push y Telegram en la evolución del producto.
 
-### Control de acceso y roles
+## Estado, evidencia y límites
 
-Modelo de permisos granular:
-
-- `PUERTA_ADMIN`
-- `UNIDAD_ADMIN`
-- `RESIDENTE`
-
-Implementado con Supabase Auth + RLS.
-
-Los permisos forman parte del diseño, no un parche posterior.
-
-### Geolocalización contextual (geofence)
-
-- La puerta se resuelve por radio configurable.
-- Evita uso remoto indebido.
-- La validación ocurre antes de crear el evento.
-
-### Anti-ruido y control operativo
-
-- Cooldown por unidad/IP configurable.
-- Endpoint de limpieza (`/api/cron/cleanup/<secret>`)
-- Auto-cierre por tiempo (`EVENT_AUTO_CLOSE_MINUTES`)
-
-Evita acumulación de eventos abiertos y abuso del sistema.
+Flujo visitante–residente operativo en edificios reales. El producto sigue evolucionando; no se publican ubicaciones, datos de residentes ni detalles de seguridad internos.
 
 ---
 
-## Estado actual
-
-Sistema operativo en un edificio real.
-
-Flujo completo funcional:
-
-- Creación de puerta en `/setup`
-- Carga batch de unidades desde backoffice
-- Timbre con geofence
-- Notificación vía Telegram (probado en producción)
-- Chat persistente por evento
-- Auto-cierre configurado
-
----
-
-## Stack (alto nivel)
-
-Frontend:
-- Next.js (PWA)
-- TypeScript
-
-Backend:
-- Supabase (Auth + Postgres + RLS + Realtime)
-
-Notificaciones:
-- Telegram Bot API
-- Web Push / PWA
-
-Deploy:
-- Vercel
-
-Arquitectura orientada a:
-- Persistencia explícita de estado
-- Separación de responsabilidades
-- Minimización de ruido
-- Mantenibilidad
-
----
-
-## Próximas iteraciones
-
-- Observabilidad (logs estructurados por evento)
-- Métricas por puerta/unidad
-- Panel de auditoría
-- Hardening de permisos y rate limiting avanzado
-
----
-
-## Código
-
-Repositorio privado (producto comercial).
-No se publica código fuente.
+[Volver al portfolio](../README.md)
