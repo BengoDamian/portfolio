@@ -1,7 +1,7 @@
 # Oriavisión · soluciones digitales
 
 **Estado:** Sitio y cartera de trabajos publicados  
-**Mi participación:** Participación en el desarrollo tecnológico de la marca y sus herramientas.
+**Mi participación:** Cofundador de Oriavisión; desarrollo tecnológico de la marca, sus productos y herramientas.
 
 [Sitio o presentación pública](https://www.oriavision.com.ar/) · [Ver más](https://www.oriavision.com.ar/trabajos/) · [Repositorio público](https://github.com/BengoDamian/oriavision-hub) · [Volver al portfolio](../README.md)
 
