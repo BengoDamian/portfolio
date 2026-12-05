@@ -12,7 +12,7 @@
 
 ## Sobre este portfolio
 
-Soy Técnico Superior en Análisis de Sistemas y Responsable de Sistemas en Ercas / Oriavisión. Mi trayectoria combina operación comercial, desarrollo full stack, integraciones y gestión tecnológica.
+Soy Técnico Superior en Análisis de Sistemas, Responsable de Sistemas en Ercas / Oriavisión y cofundador de Oriavisión y Quirvo. Mi trayectoria combina operación comercial, desarrollo full stack, integraciones y gestión tecnológica.
 
 Aquí documento una selección de productos propios, colaboraciones, proyectos para clientes y líneas de trabajo internas. Cada caso explica el problema, mi participación, la solución, decisiones técnicas y el estado real.
 
@@ -23,7 +23,7 @@ Aquí documento una selección de productos propios, colaboraciones, proyectos p
 | Proyecto | Qué resuelve | Estado | Enlaces |
 |---|---|---|---|
 | **Calculadora ML** | SaaS de precios, márgenes, comisiones y pagos recurrentes. | Producto SaaS en producción | [Ver proyecto](https://calculadoraml.oriavision.com.ar/) · [Caso de estudio](case-studies/mercadolibre-pricing-calculator.md) |
-| **Quirvo** | Timbre digital QR y comunicación visitante–residente. | MVP implementado en varios edificios reales | [Ver proyecto](https://quirvo.com.ar/) · [Caso de estudio](case-studies/quirvo.md) |
+| **Quirvo** | Cofundador y responsable tecnológico. Timbre digital QR y comunicación visitante–residente. | MVP implementado en varios edificios reales | [Ver proyecto](https://quirvo.com.ar/) · [Caso de estudio](case-studies/quirvo.md) |
 | **Orientador de precios ML** | Evaluación masiva de listas mayoristas y oportunidades. | Herramienta publicada | [Ver proyecto](https://www.orientadordepreciosml.oriavision.com.ar/) · [Caso de estudio](case-studies/orientador-precios-ml.md) |
 | **Bot de Telegram para Mercado Libre** | Avisos y seguimiento operativo de Mercado Libre. | Herramienta comercial publicada | [Ver proyecto](https://www.oriavision.com.ar/trabajos/telegram/) · [Caso de estudio](case-studies/telegram-mercadolibre.md) |
 
@@ -39,7 +39,7 @@ Aquí documento una selección de productos propios, colaboraciones, proyectos p
 
 | Proyecto | Qué resuelve | Estado | Enlaces |
 |---|---|---|---|
-| **Oriavisión** | Sitio de soluciones digitales, productos y trabajos. | Sitio y cartera de trabajos publicados | [Ver proyecto](https://www.oriavision.com.ar/) · [Caso de estudio](case-studies/oriavision.md) |
+| **Oriavisión** | Cofundador. Soluciones digitales, productos tecnológicos y proyectos para empresas. | Sitio y cartera de trabajos publicados | [Ver proyecto](https://www.oriavision.com.ar/) · [Caso de estudio](case-studies/oriavision.md) |
 | **Larregina Odontología** | Presencia web profesional y navegación responsive. | Sitio publicado | [Ver proyecto](https://www.oriavision.com.ar/trabajos/larregina/) · [Caso de estudio](case-studies/larregina-odontologia.md) |
 | **Edgardo A. Díaz** | Marca profesional, servicios y herramientas. | Sitio publicado | [Ver proyecto](https://edgardoadiaz.com.ar/) · [Caso de estudio](case-studies/edgardo-diaz.md) |
 | **Catálogo de diseños web** | Prototipos y variantes de diseño, no clientes reales. | Demostraciones públicas, no trabajos de clientes | [Ver proyecto](https://www.oriavision.com.ar/proyectos/) · [Caso de estudio](case-studies/catalogo-diseno-web.md) |
